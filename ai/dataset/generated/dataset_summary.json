@@ -1,0 +1,43 @@
+{
+  "sequence_count": 1000,
+  "record_count": 180000,
+  "samples_per_sequence": 180,
+  "sampling_interval_s": 10,
+  "random_seed": 2026,
+  "class_distribution": {
+    "normal": 67500,
+    "anomaly": 67500,
+    "potential_overheating": 22500,
+    "potential_overcurrent": 22500
+  },
+  "operating_mode_distribution": {
+    "charging": 22500,
+    "discharging": 90000,
+    "idle": 45000,
+    "mixed": 22500
+  },
+  "feature_ranges": {
+    "temperature_c": [
+      23.21327885875838,
+      68.73646511547119
+    ],
+    "voltage_v": [
+      9.140684263595102,
+      12.626435283984154
+    ],
+    "current_a": [
+      -7.026532174890025,
+      7.047391073858682
+    ],
+    "soc_percent": [
+      0.0,
+      100.0
+    ]
+  },
+  "missing_value_count": 2699,
+  "sequence_lengths": {
+    "minimum": 180,
+    "maximum": 180
+  },
+  "generator": "ai/training/generate_dataset.py"
+}

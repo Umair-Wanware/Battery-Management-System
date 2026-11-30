@@ -1,7 +1,7 @@
 #include "boot_screen.hpp"
 #include "stm32f1xx_hal.h"
-#include "ssd1306/ssd1306.h"
-#include "ssd1306/ssd1306_fonts.h"
+#include "ssd1306.h"
+#include "ssd1306_fonts.h"
 #include <stdio.h>
 
 char buffer[48];
@@ -15,11 +15,11 @@ void BootScreen::Version(){
     ssd1306_WriteString(buffer, Font_7x10, White);
 
     ssd1306_SetCursor(20, 16);
-    sniprintf(buffer, size, "Control Unit");
+    snprintf(buffer, size, "Control Unit");
     ssd1306_WriteString(buffer, Font_11x18, White);
 
     ssd1306_SetCursor(18, 48);
-    sniprintf(buffer, size, "Version 2.0.0");
+    snprintf(buffer, size, "Version 2.0.0");
     ssd1306_WriteString(buffer, Font_7x10, White);
 
     ssd1306_UpdateScreen();

@@ -1,0 +1,222 @@
+Archive member included to satisfy reference by file (symbol)
+
+/Applications/ArmGNUToolchain/15.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.3.1/thumb/v7-m/nofp/libgcc.a(_arm_mulsf3.o)
+                              tests/qemu/algorithms.o (__aeabi_fmul)
+/Applications/ArmGNUToolchain/15.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.3.1/thumb/v7-m/nofp/libgcc.a(_arm_addsubsf3.o)
+                              tests/qemu/algorithms.o (__aeabi_fsub)
+/Applications/ArmGNUToolchain/15.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.3.1/thumb/v7-m/nofp/libgcc.a(_arm_muldivsf3.o)
+                              tests/qemu/algorithms.o (__aeabi_fdiv)
+/Applications/ArmGNUToolchain/15.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.3.1/thumb/v7-m/nofp/libgcc.a(_arm_cmpsf2.o)
+                              tests/qemu/algorithms.o (__aeabi_fcmplt)
+/Applications/ArmGNUToolchain/15.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.3.1/thumb/v7-m/nofp/libgcc.a(_arm_fixunssfsi.o)
+                              tests/qemu/bms_simulation.o (__aeabi_f2uiz)
+
+There are no discarded input sections
+
+Memory Configuration
+
+Name             Origin             Length             Attributes
+FLASH            0x08000000         0x00020000         xr
+RAM              0x20000000         0x00002000         xrw
+*default*        0x00000000         0xffffffff
+
+Linker script and memory map
+
+LOAD tests/qemu/startup.o
+LOAD tests/qemu/algorithms.o
+LOAD tests/qemu/bms_simulation.o
+LOAD /Applications/ArmGNUToolchain/15.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.3.1/thumb/v7-m/nofp/libgcc.a
+                0x20002000                        _estack = (ORIGIN (RAM) + LENGTH (RAM))
+
+.isr_vector     0x08000000        0x8
+ *(.isr_vector)
+ .isr_vector    0x08000000        0x8 tests/qemu/startup.o
+                0x08000000                vector_table
+
+.text           0x08000008      0xad4
+ *(.text*)
+ .text          0x08000008       0x5c tests/qemu/startup.o
+                0x08000008                Reset_Handler
+ .text          0x08000064      0x268 tests/qemu/algorithms.o
+                0x08000064                Algorithms::calculateCRC16(unsigned char const*, unsigned short)
+                0x080000e0                Algorithms::ADC_ToTemp(unsigned short)
+                0x0800012c                Algorithms::ADC_ToCurr(unsigned short)
+                0x08000184                Algorithms::ADC_ToVolt(unsigned short)
+                0x080001d0                Algorithms::calculateSOC(float, float)
+                0x08000268                Algorithms::checkFault(SensorPacket const&)
+ .text          0x080002cc       0x9c tests/qemu/bms_simulation.o
+                0x080002cc                main
+ .text          0x08000368      0x168 /Applications/ArmGNUToolchain/15.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.3.1/thumb/v7-m/nofp/libgcc.a(_arm_mulsf3.o)
+ .text          0x080004d0      0x21c /Applications/ArmGNUToolchain/15.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.3.1/thumb/v7-m/nofp/libgcc.a(_arm_addsubsf3.o)
+                0x080004d0                __aeabi_frsub
+                0x080004d8                __aeabi_fsub
+                0x080004d8                __subsf3
+                0x080004dc                __aeabi_fadd
+                0x080004dc                __addsf3
+                0x0800063c                __aeabi_ui2f
+                0x0800063c                __floatunsisf
+                0x08000644                __floatsisf
+                0x08000644                __aeabi_i2f
+                0x08000660                __aeabi_ul2f
+                0x08000660                __floatundisf
+                0x08000670                __aeabi_l2f
+                0x08000670                __floatdisf
+ .text          0x080006ec      0x2a0 /Applications/ArmGNUToolchain/15.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.3.1/thumb/v7-m/nofp/libgcc.a(_arm_muldivsf3.o)
+                0x080006ec                __mulsf3
+                0x080006ec                __aeabi_fmul
+                0x08000854                __divsf3
+                0x08000854                __aeabi_fdiv
+ .text          0x0800098c       0xec /Applications/ArmGNUToolchain/15.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.3.1/thumb/v7-m/nofp/libgcc.a(_arm_cmpsf2.o)
+                0x0800098c                __gesf2
+                0x0800098c                __gtsf2
+                0x08000994                __ltsf2
+                0x08000994                __lesf2
+                0x0800099c                __nesf2
+                0x0800099c                __eqsf2
+                0x0800099c                __cmpsf2
+                0x080009fc                __aeabi_cfrcmple
+                0x08000a04                __aeabi_cfcmpeq
+                0x08000a04                __aeabi_cfcmple
+                0x08000a14                __aeabi_fcmpeq
+                0x08000a28                __aeabi_fcmplt
+                0x08000a3c                __aeabi_fcmple
+                0x08000a50                __aeabi_fcmpge
+                0x08000a64                __aeabi_fcmpgt
+ .text          0x08000a78       0x40 /Applications/ArmGNUToolchain/15.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.3.1/thumb/v7-m/nofp/libgcc.a(_arm_fixunssfsi.o)
+                0x08000a78                __aeabi_f2uiz
+                0x08000a78                __fixunssfsi
+ *(.rodata*)
+ .rodata        0x08000ab8       0x24 tests/qemu/algorithms.o
+                0x08000adc                        . = ALIGN (0x4)
+                0x08000adc                        _etext = .
+
+.glue_7         0x08000adc        0x0
+ .glue_7        0x08000adc        0x0 linker stubs
+
+.glue_7t        0x08000adc        0x0
+ .glue_7t       0x08000adc        0x0 linker stubs
+
+.vfp11_veneer   0x08000adc        0x0
+ .vfp11_veneer  0x08000adc        0x0 linker stubs
+
+.v4_bx          0x08000adc        0x0
+ .v4_bx         0x08000adc        0x0 linker stubs
+
+.iplt           0x08000adc        0x0
+ .iplt          0x08000adc        0x0 tests/qemu/startup.o
+
+.rel.dyn        0x08000adc        0x0
+ .rel.iplt      0x08000adc        0x0 tests/qemu/startup.o
+
+.data           0x20000000        0x0 load address 0x08000adc
+                0x20000000                        _sdata = .
+ *(.data*)
+ .data          0x20000000        0x0 tests/qemu/startup.o
+ .data          0x20000000        0x0 tests/qemu/algorithms.o
+ .data          0x20000000        0x0 tests/qemu/bms_simulation.o
+ .data          0x20000000        0x0 /Applications/ArmGNUToolchain/15.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.3.1/thumb/v7-m/nofp/libgcc.a(_arm_mulsf3.o)
+ .data          0x20000000        0x0 /Applications/ArmGNUToolchain/15.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.3.1/thumb/v7-m/nofp/libgcc.a(_arm_addsubsf3.o)
+ .data          0x20000000        0x0 /Applications/ArmGNUToolchain/15.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.3.1/thumb/v7-m/nofp/libgcc.a(_arm_muldivsf3.o)
+ .data          0x20000000        0x0 /Applications/ArmGNUToolchain/15.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.3.1/thumb/v7-m/nofp/libgcc.a(_arm_cmpsf2.o)
+ .data          0x20000000        0x0 /Applications/ArmGNUToolchain/15.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.3.1/thumb/v7-m/nofp/libgcc.a(_arm_fixunssfsi.o)
+                0x20000000                        _edata = .
+                0x08000adc                        _sidata = LOADADDR (.data)
+
+.igot.plt       0x20000000        0x0 load address 0x08000adc
+ .igot.plt      0x20000000        0x0 tests/qemu/startup.o
+
+.bss            0x20000000        0xc load address 0x08000adc
+                0x20000000                        _sbss = .
+ *(.bss*)
+ .bss           0x20000000        0x0 tests/qemu/startup.o
+ .bss           0x20000000        0x0 tests/qemu/algorithms.o
+ .bss           0x20000000        0xc tests/qemu/bms_simulation.o
+                0x20000000                simulatedSOC
+                0x20000004                simulatedFault
+                0x20000008                simulationCycles
+ .bss           0x2000000c        0x0 /Applications/ArmGNUToolchain/15.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.3.1/thumb/v7-m/nofp/libgcc.a(_arm_mulsf3.o)
+ .bss           0x2000000c        0x0 /Applications/ArmGNUToolchain/15.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.3.1/thumb/v7-m/nofp/libgcc.a(_arm_addsubsf3.o)
+ .bss           0x2000000c        0x0 /Applications/ArmGNUToolchain/15.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.3.1/thumb/v7-m/nofp/libgcc.a(_arm_muldivsf3.o)
+ .bss           0x2000000c        0x0 /Applications/ArmGNUToolchain/15.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.3.1/thumb/v7-m/nofp/libgcc.a(_arm_cmpsf2.o)
+ .bss           0x2000000c        0x0 /Applications/ArmGNUToolchain/15.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.3.1/thumb/v7-m/nofp/libgcc.a(_arm_fixunssfsi.o)
+ *(COMMON)
+                0x2000000c                        _ebss = .
+OUTPUT(tests/qemu/bms_simulation.elf elf32-littlearm)
+LOAD linker stubs
+
+.comment        0x00000000       0x46
+ .comment       0x00000000       0x46 tests/qemu/startup.o
+                                 0x47 (size before relaxing)
+ .comment       0x00000046        0x0 tests/qemu/algorithms.o
+                                 0x47 (size before relaxing)
+ .comment       0x00000046        0x0 tests/qemu/bms_simulation.o
+                                 0x47 (size before relaxing)
+
+.ARM.attributes
+                0x00000000       0x2d
+ .ARM.attributes
+                0x00000000       0x2d tests/qemu/startup.o
+ .ARM.attributes
+                0x0000002d       0x2d tests/qemu/algorithms.o
+ .ARM.attributes
+                0x0000005a       0x2d tests/qemu/bms_simulation.o
+ .ARM.attributes
+                0x00000087       0x1d /Applications/ArmGNUToolchain/15.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.3.1/thumb/v7-m/nofp/libgcc.a(_arm_mulsf3.o)
+ .ARM.attributes
+                0x000000a4       0x1d /Applications/ArmGNUToolchain/15.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.3.1/thumb/v7-m/nofp/libgcc.a(_arm_addsubsf3.o)
+ .ARM.attributes
+                0x000000c1       0x1d /Applications/ArmGNUToolchain/15.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.3.1/thumb/v7-m/nofp/libgcc.a(_arm_muldivsf3.o)
+ .ARM.attributes
+                0x000000de       0x1d /Applications/ArmGNUToolchain/15.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.3.1/thumb/v7-m/nofp/libgcc.a(_arm_cmpsf2.o)
+ .ARM.attributes
+                0x000000fb       0x1d /Applications/ArmGNUToolchain/15.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.3.1/thumb/v7-m/nofp/libgcc.a(_arm_fixunssfsi.o)
+
+.debug_info     0x00000000      0x727
+ .debug_info    0x00000000      0x466 tests/qemu/algorithms.o
+ .debug_info    0x00000466      0x2c1 tests/qemu/bms_simulation.o
+
+.debug_abbrev   0x00000000      0x2ce
+ .debug_abbrev  0x00000000      0x192 tests/qemu/algorithms.o
+ .debug_abbrev  0x00000192      0x13c tests/qemu/bms_simulation.o
+
+.debug_aranges  0x00000000       0x40
+ .debug_aranges
+                0x00000000       0x20 tests/qemu/algorithms.o
+ .debug_aranges
+                0x00000020       0x20 tests/qemu/bms_simulation.o
+
+.debug_line     0x00000000      0x2ef
+ .debug_line    0x00000000      0x1c2 tests/qemu/algorithms.o
+ .debug_line    0x000001c2      0x12d tests/qemu/bms_simulation.o
+
+.debug_str      0x00000000      0x454
+ .debug_str     0x00000000      0x454 tests/qemu/algorithms.o
+                                0x393 (size before relaxing)
+ .debug_str     0x00000454        0x0 tests/qemu/bms_simulation.o
+                                0x381 (size before relaxing)
+
+.debug_frame    0x00000000      0x2b0
+ .debug_frame   0x00000000       0xec tests/qemu/algorithms.o
+ .debug_frame   0x000000ec       0x30 tests/qemu/bms_simulation.o
+ .debug_frame   0x0000011c       0x24 /Applications/ArmGNUToolchain/15.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.3.1/thumb/v7-m/nofp/libgcc.a(_arm_mulsf3.o)
+ .debug_frame   0x00000140       0x4c /Applications/ArmGNUToolchain/15.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.3.1/thumb/v7-m/nofp/libgcc.a(_arm_addsubsf3.o)
+ .debug_frame   0x0000018c       0x38 /Applications/ArmGNUToolchain/15.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.3.1/thumb/v7-m/nofp/libgcc.a(_arm_muldivsf3.o)
+ .debug_frame   0x000001c4       0xc8 /Applications/ArmGNUToolchain/15.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.3.1/thumb/v7-m/nofp/libgcc.a(_arm_cmpsf2.o)
+ .debug_frame   0x0000028c       0x24 /Applications/ArmGNUToolchain/15.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.3.1/thumb/v7-m/nofp/libgcc.a(_arm_fixunssfsi.o)
+
+.debug_line_str
+                0x00000000       0xeb
+ .debug_line_str
+                0x00000000       0xeb /Applications/ArmGNUToolchain/15.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.3.1/thumb/v7-m/nofp/libgcc.a(_arm_mulsf3.o)
+ .debug_line_str
+                0x000000eb        0x0 /Applications/ArmGNUToolchain/15.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.3.1/thumb/v7-m/nofp/libgcc.a(_arm_addsubsf3.o)
+                                 0xeb (size before relaxing)
+ .debug_line_str
+                0x000000eb        0x0 /Applications/ArmGNUToolchain/15.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.3.1/thumb/v7-m/nofp/libgcc.a(_arm_muldivsf3.o)
+                                 0xeb (size before relaxing)
+ .debug_line_str
+                0x000000eb        0x0 /Applications/ArmGNUToolchain/15.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.3.1/thumb/v7-m/nofp/libgcc.a(_arm_cmpsf2.o)
+                                 0xeb (size before relaxing)
+ .debug_line_str
+                0x000000eb        0x0 /Applications/ArmGNUToolchain/15.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.3.1/thumb/v7-m/nofp/libgcc.a(_arm_fixunssfsi.o)
+                                 0xeb (size before relaxing)

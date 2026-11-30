@@ -1,4 +1,5 @@
 {
     "editor.experimentalGpuAcceleration": "on",
-    "terminal.integrated.gpuAcceleration": "on"
+    "terminal.integrated.gpuAcceleration": "on",
+    "C_Cpp.default.compilerPath": "/Users/umairwanware/.platformio/packages/toolchain-gccarmnoneeabi/bin/arm-none-eabi-gcc"
 }

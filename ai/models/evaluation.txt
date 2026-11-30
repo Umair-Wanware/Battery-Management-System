@@ -1,0 +1,19 @@
+Synthetic development model evaluation
+This result does not represent real battery performance or safety.
+
+                       precision    recall  f1-score   support
+
+               normal       0.82      0.95      0.88      9170
+              anomaly       0.93      0.78      0.85      9167
+potential_overheating       1.00      1.00      1.00      4231
+potential_overcurrent       0.98      0.99      0.98      3896
+
+             accuracy                           0.90     26464
+            macro avg       0.93      0.93      0.93     26464
+         weighted avg       0.91      0.90      0.90     26464
+
+Accuracy: 0.903454
+Macro F1: 0.927205
+Parameters: 76
+Model file bytes: 2811
+Host latency: 0.089 us per record

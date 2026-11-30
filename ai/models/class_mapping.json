@@ -1,0 +1,6 @@
+{
+  "0": "normal",
+  "1": "anomaly",
+  "2": "potential_overheating",
+  "3": "potential_overcurrent"
+}

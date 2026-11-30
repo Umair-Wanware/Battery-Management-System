@@ -4,6 +4,8 @@ A modular Battery Management System (BMS) firmware developed for the **STM32F103
 
 The project demonstrates production-style embedded firmware architecture including a custom bootloader, RTOS-based task scheduling, battery monitoring algorithms, SPI communication, OLED display, firmware update support, and modular driver development.
 
+The firmware also includes fixed-point packet encoding and decoding, deterministic battery fault flags, and an integer on-target AI anomaly assessor.
+
 ---
 
 # Features
@@ -172,15 +174,12 @@ Jump To Application
 ```cpp
 struct SensorPacket
 {
-    float voltage;
     float temperature;
+    float voltage;
     float current;
-
-    uint16_t header;
-    uint16_t crc;
-
+    float soc;
     uint8_t fault;
-    uint8_t soc;
+    uint8_t aiAssessment;
 };
 ```
 
@@ -213,10 +212,12 @@ Implemented algorithms include:
 # Communication Protocol
 
 ```
-+---------+---------+---------+---------+
-| Header  | Payload | CRC16   | Footer  |
-+---------+---------+---------+---------+
++--------+---------+---------+-------+----------+
+| 16-byte fixed-point frame with CRC-16/MODBUS |
++--------+---------+---------+-------+----------+
 ```
+
+See [PROTOCOL.md](PROTOCOL.md) for the exact byte layout.
 
 ---
 

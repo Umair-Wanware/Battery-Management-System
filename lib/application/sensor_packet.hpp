@@ -3,7 +3,7 @@
 #include <stdint.h>
 
 struct SensorPacket {
-    uint16_t header, crc;
-    float temperature, voltage, current;
-    uint8_t fault, soc;
+    float temperature, voltage, current, soc;
+    uint8_t fault;
+    uint8_t aiAssessment;
 };

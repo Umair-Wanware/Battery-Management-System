@@ -1,0 +1,190 @@
+{
+  "format": "symmetric-int8-post-training",
+  "architecture": [
+    4,
+    8,
+    4
+  ],
+  "seed": 2026,
+  "input_scale": 0.021152757284209484,
+  "hidden_scale": 0.14033804165096733,
+  "output_scale": 1.5741318830354947,
+  "weight1_scale": 0.04034898037046898,
+  "weight2_scale": 0.06211434011384258,
+  "factor1": 0.006081688032704425,
+  "factor2": 0.005537658530369931,
+  "factor1_q16": 399,
+  "factor2_q16": 363,
+  "normalization": {
+    "mean": [
+      32.71435546875,
+      11.046513557434082,
+      1.4060978889465332,
+      47.2384147644043
+    ],
+    "scale": [
+      13.409063339233398,
+      0.7719174027442932,
+      3.2847490310668945,
+      25.031726837158203
+    ],
+    "features": [
+      "temperature_c",
+      "voltage_v",
+      "current_a",
+      "soc_percent"
+    ],
+    "sensor_scales": [
+      100.0,
+      1000.0,
+      1000.0,
+      100.0
+    ],
+    "mean_fixed": [
+      3271,
+      11047,
+      1406,
+      4724
+    ],
+    "scale_fixed": [
+      1341,
+      772,
+      3285,
+      2503
+    ],
+    "input_coefficients": [
+      2310,
+      4013,
+      943,
+      1238
+    ]
+  },
+  "weight1": [
+    [
+      -51,
+      -23,
+      47,
+      19
+    ],
+    [
+      -114,
+      10,
+      -25,
+      3
+    ],
+    [
+      39,
+      -71,
+      82,
+      -35
+    ],
+    [
+      67,
+      -65,
+      -25,
+      10
+    ],
+    [
+      -42,
+      38,
+      -103,
+      -20
+    ],
+    [
+      -24,
+      -7,
+      95,
+      30
+    ],
+    [
+      -6,
+      -9,
+      93,
+      8
+    ],
+    [
+      -7,
+      -44,
+      127,
+      40
+    ]
+  ],
+  "bias1": [
+    4560,
+    2348,
+    -815,
+    -135,
+    -862,
+    1011,
+    4403,
+    -3633
+  ],
+  "weight2": [
+    [
+      48,
+      16,
+      -79,
+      -43,
+      -30,
+      7,
+      -82,
+      -127
+    ],
+    [
+      -16,
+      16,
+      7,
+      24,
+      10,
+      -30,
+      23,
+      32
+    ],
+    [
+      -27,
+      -103,
+      -9,
+      29,
+      -23,
+      -18,
+      70,
+      -112
+    ],
+    [
+      -39,
+      -43,
+      24,
+      -91,
+      56,
+      53,
+      -10,
+      42
+    ]
+  ],
+  "bias2": [
+    246,
+    -307,
+    165,
+    -189
+  ],
+  "operation_count": {
+    "hidden_multiply_adds": 32,
+    "hidden_bias_adds": 8,
+    "hidden_relu_operations": 8,
+    "output_multiply_adds": 32,
+    "output_bias_adds": 4,
+    "argmax_comparisons": 3,
+    "total_multiply_add_operations": 64
+  },
+  "memory": {
+    "weight1_bytes": 32,
+    "bias1_bytes": 32,
+    "weight2_bytes": 32,
+    "bias2_bytes": 16,
+    "parameter_bytes": 112,
+    "input_activation_bytes": 4,
+    "hidden_activation_bytes": 8,
+    "output_activation_bytes": 16,
+    "stack_bytes_estimate": 80
+  }
+}
