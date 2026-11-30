@@ -1,68 +1,100 @@
-# Battery Management System (BMS)
+# AI-BMS — Intelligent Battery Management System
 
-A modular Battery Management System (BMS) firmware developed for the **STM32F103RB** using **Modern C++**, **STM32 HAL**, and **FreeRTOS**.
+A modular embedded Battery Management System (BMS) developed for the **STM32F103RB** using **Modern C++17**, **STM32 HAL**, and **FreeRTOS**, with an integrated lightweight INT8 neural network for AI-assisted battery condition assessment.
+
+The project combines traditional battery monitoring and deterministic fault detection with resource-efficient edge AI inference designed for a memory-constrained microcontroller.
 
 The project demonstrates production-style embedded firmware architecture including a custom bootloader, RTOS-based task scheduling, battery monitoring algorithms, SPI communication, OLED display, firmware update support, and modular driver development.
 
-The firmware also includes fixed-point packet encoding and decoding, deterministic battery fault flags, and an integer on-target AI anomaly assessor.
-
 ---
 
-# Features
+## Features
 
-- Modern C++ firmware architecture
+### Core BMS Firmware
+- Modern C++17 firmware architecture
+- STM32 HAL integration
 - FreeRTOS task scheduling
-- Custom STM32 Bootloader
-- Custom Linker Scripts
-- Firmware Update Framework
-- Flash Memory Driver
-- Firmware Image Verification
-- CRC16 Packet Validation
-- CRC32 Firmware Verification
-- SPI Communication
-- UART Communication
-- I2C Driver
-- ADC Driver
-- SSD1306 OLED Display
-- Sensor Data Processing
-- Battery Voltage Monitoring
-- Battery Current Monitoring
-- Temperature Monitoring
-- State of Charge (SOC) Calculation
-- Fault Detection
-- Packet Based Communication Protocol
-- Modular Driver Layer
-- Hardware Abstraction Layer
+- Static task and queue allocation
+- Battery voltage monitoring
+- Battery current monitoring
+- Temperature monitoring
+- State of Charge (SOC) calculation
+- Deterministic fault detection
+- Sensor data processing and validation
+- Modular driver architecture
+- Packet-based communication protocol
+
+### Bootloader and Firmware Management
+- Custom STM32 bootloader modules
+- Custom linker scripts and memory mapping
+- Flash memory driver
+- Firmware image header and validation framework
+- CRC32 firmware verification
+- CRC16 packet validation
+- SPI firmware update framework
+- ACK/NACK communication protocol
+- Packet sequence checking
+- Application validation and jump implementation
+
+### Communication and Display
+- SPI communication
+- UART communication
+- I2C driver
+- SSD1306 OLED display
+- Sensor packet serialization
+- Hardware abstraction layer
+
+### Edge AI
+- Synthetic battery dataset generation
+- PyTorch model training
+- FP32 model evaluation
+- INT8 model quantization
+- Fixed-point C++ inference
+- STM32-compatible neural network integration
+- AI-assisted anomaly assessment
+- Invalid and out-of-domain input handling
 
 ---
 
-# Hardware
+## Hardware Platform
 
-- STM32F103RB
-- SSD1306 OLED Display
-- Voltage Divider
-- ACS712 Current Sensor
-- LM35 Temperature Sensor
-- ESP32 (Firmware Updater)
-- SPI Interface
-- UART Interface
+| Component | Specification |
+|---|---|
+| Microcontroller | STM32F103RB |
+| Architecture | ARM Cortex-M3 |
+| Clock | 72 MHz |
+| Flash | 128 KB |
+| SRAM | 20 KB |
+| Display | SSD1306 OLED |
+| Voltage sensing | Voltage divider |
+| Current sensing | ACS712 |
+| Temperature sensing | LM35 |
+| Communication controller | ESP32 (planned updater integration) |
 
----
-
-# Software Stack
-
-- C++17
-- STM32 HAL
-- FreeRTOS
-- PlatformIO
-- VS Code
+The listed hardware represents the intended platform and sensor configuration. Physical integration and calibration have not yet been validated.
 
 ---
 
-# Project Structure
+## Software Stack
 
-```
-Battery Management System
+| Technology | Purpose |
+|---|---|
+| C++17 | Application firmware |
+| C | Low-level drivers and platform integration |
+| STM32 HAL | Hardware abstraction |
+| FreeRTOS | Real-time task scheduling |
+| PlatformIO | Embedded build system |
+| CMake | Host-side testing |
+| PyTorch | Neural network training |
+| Python | Dataset generation and evaluation |
+| VS Code | Development environment |
+
+---
+
+## Project Structure
+
+```text
+Battery-Management-System/
 │
 ├── src/
 │   └── main.cpp
@@ -75,41 +107,50 @@ Battery Management System
 │   │   ├── adc/
 │   │   ├── spi/
 │   │   ├── uart/
-│   │   ├── i2c/
-│   │   └── ssd1306/
+│   │   └── i2c/
 │   └── protocol/
 │
-├── linker/
+├── ai/
+│   ├── export/
+│   ├── training/
+│   ├── tests/
+│   ├── MEMORY_BUDGET.md
+│   └── QUANTIZATION_REPORT.md
 │
 ├── include/
+├── linker/
+├── test/
+├── tools/
 │
+├── CMakeLists.txt
 ├── platformio.ini
-│
-└── README.md
+├── README.md
+└── RELEASE.md
 ```
 
 ---
 
-# Firmware Architecture
+## Firmware Architecture
 
-```
-                   Application Layer
-                           │
-        ┌──────────────────┼──────────────────┐
-        │                  │                  │
-  Sensor Task      Communication Task    Display Task
-        │                  │                  │
-        └──────────────┬───┴──────────────────┘
-                       │
-                  Queue System
-                       │
-                Algorithms Module
-                       │
-         ┌─────────────┼─────────────┐
-         │             │             │
-      ADC Driver   SPI Driver   UART Driver
-         │
-      STM32 HAL
+```text
+                    APPLICATION LAYER
+                            │
+          ┌─────────────────┼─────────────────┐
+          │                 │                 │
+      Sensor Task      Communication      Display Task
+          │                 Task              │
+          │                 │                 │
+          └─────────────────┼─────────────────┘
+                            │
+                       QUEUE SYSTEM
+                            │
+                    ALGORITHMS MODULE
+                            │
+             ┌──────────────┼──────────────┐
+             │              │              │
+          ADC Driver     SPI Driver     UART Driver
+             │
+          STM32 HAL
 ```
 
 ---
@@ -174,12 +215,15 @@ Jump To Application
 ```cpp
 struct SensorPacket
 {
-    float temperature;
     float voltage;
+    float temperature;
     float current;
-    float soc;
+
+    uint16_t header;
+    uint16_t crc;
+
     uint8_t fault;
-    uint8_t aiAssessment;
+    uint8_t soc;
 };
 ```
 
@@ -212,89 +256,159 @@ Implemented algorithms include:
 # Communication Protocol
 
 ```
-+--------+---------+---------+-------+----------+
-| 16-byte fixed-point frame with CRC-16/MODBUS |
-+--------+---------+---------+-------+----------+
++---------+---------+---------+---------+
+| Header  | Payload | CRC16   | Footer  |
++---------+---------+---------+---------+
 ```
-
-See [PROTOCOL.md](PROTOCOL.md) for the exact byte layout.
 
 ---
 
-# Memory Layout
+## Memory Layout
 
-```
-Flash
-────────────────────────────────────
+The application linker configuration reserves the initial Flash region for the bootloader.
 
+```text
+Flash Memory
 0x08000000
-│
-│ Bootloader
-│
+    │
+    │ Bootloader Region
+    │
 0x08004000
-│
-│ Application
-│
+    │
+    │ Application Region
+    │
 0x08020000
-
-────────────────────────────────────
 ```
+
+Application linker configuration:
+
+- Application origin: `0x08004000`
+- Application region length: `112 KB`
 
 ---
 
-# Build
+## Build Instructions
+
+### Requirements
+
+- PlatformIO Core
+- ARM GCC embedded toolchain
+- CMake
+- Python
+- PyTorch and project AI dependencies
+
+### Build Bootloader
 
 ```bash
 pio run -e bootloader
 ```
 
-Build Application
+### Build Application
 
 ```bash
 pio run -e application
 ```
 
-Flash Bootloader
+### Upload Bootloader
 
 ```bash
 pio run -e bootloader -t upload
 ```
 
-Flash Application
+### Upload Application
 
 ```bash
 pio run -e application -t upload
 ```
 
+Uploading requires a compatible programmer/debugger and correctly configured hardware.
+
+### Build Host Tests
+
+```bash
+cmake -S . -B build
+cmake --build build
+ctest --test-dir build --output-on-failure
+```
+
+### Run AI Tests
+
+Activate the project's Python virtual environment and run:
+
+```bash
+python -m pytest ai/tests -v
+```
+
 ---
 
-# Future Improvements
+## Build and Validation Results
 
-- Software Timers
-- Battery State of Health (SOH)
-- ESP32 OTA Updater
+Latest reported normal application build:
+
+| Resource | Used | Available | Usage |
+|---|---:|---:|---:|
+| Flash | 29,832 bytes | 131,072 bytes | 22.8% |
+| Static RAM | 9,608 bytes | 20,480 bytes | 46.9% |
+
+Reported software validation:
+
+| Test | Result |
+|---|---|
+| PlatformIO application build | PASS |
+| CMake/CTest | 3/3 PASS |
+| AI Python tests | 9/9 PASS |
+| Python/C++ inference parity | PASS |
+| INT32 boundary tests | PASS |
+
+Runtime stack headroom, inference latency, and physical sensor accuracy have not yet been measured.
 
 ---
 
-# Learning Objectives
+## Future Improvements
 
-This project demonstrates practical knowledge of
+- Physical STM32 hardware integration
+- Sensor calibration
+- Runtime FreeRTOS stack monitoring
+- INT8 inference benchmarking
+- Real battery dataset collection
+- Battery State of Health estimation
+- ESP32 firmware updater integration
+- Bootloader update and recovery validation
+- Controlled fault-injection testing
+- Hardware safety validation
 
-- Embedded C++
-- FreeRTOS
+---
+
+## Learning Objectives
+
+This project demonstrates practical work in:
+
+- Embedded C and Modern C++
 - STM32 HAL
-- Firmware Architecture
-- Bootloader Design
-- Flash Programming
-- Embedded Communication Protocols
-- Embedded Software Design Patterns
-- Memory Management
-- Interrupt Handling
-- Embedded Driver Development
+- FreeRTOS task scheduling
+- Embedded firmware architecture
+- Bootloader development
+- Flash memory programming
+- Custom linker scripts
+- Embedded communication protocols
+- ADC, SPI, UART, and I2C drivers
+- CRC validation
+- Fixed-point arithmetic
+- INT8 neural network deployment
+- Embedded memory optimization
+- Host-side firmware testing
 
 ---
 
-# Author
+## Safety Notice
+
+This project is an educational and engineering research prototype.
+
+It is not a certified BMS and must not be used as the sole protection mechanism for lithium-ion batteries. AI predictions are advisory and are not a substitute for validated hardware protection circuits, independent monitoring, or manufacturer-approved battery limits.
+
+---
+
+## Author
 
 **Umair Wanware**
 
