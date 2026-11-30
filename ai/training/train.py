@@ -10,9 +10,7 @@ from torch import nn
 
 from model import TinyBatteryNetwork
 
-
 FEATURES = ["temperature_c", "voltage_v", "current_a", "soc_percent"]
-
 
 def seed_everything(seed):
     random.seed(seed)
@@ -47,7 +45,7 @@ def make_tensor(frame, mean, scale):
     values = frame[FEATURES].to_numpy(dtype=np.float32)
     normalized = (values - mean) / scale
     labels = frame["label_id"].to_numpy(dtype=np.int64)
-    return torch.from_numpy(normalized.copy()), torch.from_numpy(labels.copy())
+    return torch.from_numpy(normalized), torch.from_numpy(labels)
 
 
 def train(dataset_path, model_dir, seed=2026, epochs=40, learning_rate=0.01, batch_size=512):
